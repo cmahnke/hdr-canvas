@@ -46,6 +46,24 @@ body {
   background-color: black;
 }
 
+.image-comparison {
+  border-collapse: collapse;
+  width: fit-content;
+  margin: 0 auto;
+
+  td {
+    border: 0;
+    padding: 0.2rem 1rem 0.2rem 0;
+    vertical-align: top;
+  }
+
+  img,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+}
+
 .hdr-canvas-container {
   display: flex;
   justify-content: center;

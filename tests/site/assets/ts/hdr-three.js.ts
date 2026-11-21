@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import WebGPU from "~/hdr-canvas/three/WebGPU.js";
 import { checkHDRCanvas } from "~/hdr-canvas/hdr-check";
+import { applyUltraHDRTextures } from "./ultrahdr-texture.js";
 
 let scene: THREE.Scene,
   renderer: WebGPURenderer | THREE.WebGLRenderer,
@@ -47,6 +48,13 @@ export function initModel(canvas: HTMLCanvasElement, modelUrl: string) {
       });
       model.position.y = -1.0;
       scene.add(model);
+      // The GLB texture is an UltraHDR JPEG: browsers don't apply gain maps on
+      // texture uploads, so the gain map is applied in JavaScript and the
+      // result replaces the tone mapped SDR base texture. Model and renderers
+      // stay usable while the replacement decodes.
+      applyUltraHDRTextures(gltf, new URL(modelUrl, window.location.href)).catch((error) => {
+        console.error("Failed to apply UltraHDR textures", error);
+      });
     },
     function (xhr) {
       console.log((xhr.loaded / xhr.total) * 100 + "% loaded");
@@ -76,6 +84,11 @@ export function initModel(canvas: HTMLCanvasElement, modelUrl: string) {
 
   const ratio = window.devicePixelRatio || 1;
   renderer.setPixelRatio(ratio);
+  // No tone mapping: HDR texture values above SDR white must reach the display
+  // unmodified (the WebGPU canvas is configured with extended tone mapping via
+  // `outputType` in the HDR branch below, which is the display side of the
+  // canvas, not a material tone mapping operator).
+  renderer.toneMapping = THREE.NoToneMapping;
 
   renderer.setSize(parentWidth, parentHeight);
   renderer.setAnimationLoop(animate);

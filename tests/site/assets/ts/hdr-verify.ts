@@ -14,6 +14,7 @@ import {
   measureRects,
   type VerifyVerdict
 } from "./hdr-verify-lib.js";
+import { TEXTURE_URL } from "./paths.js";
 
 declare global {
   interface Window {
@@ -24,8 +25,6 @@ declare global {
 // GPU constants (duplicated numerically to avoid dependency on WebGPU typings)
 const GPU_MAP_READ = 0x0001;
 const GPU_COPY_DST = 0x0008;
-
-const textureUrl = "images/hdr-steps-ultrahdr.jpeg";
 
 let renderer: HDRWebGPURenderer | WebGPURenderer;
 let scene: THREE.Scene;
@@ -79,7 +78,7 @@ function buildScene() {
 
 async function loadTexture() {
   const loader = new TextureLoader();
-  const texture = await loader.loadAsync(textureUrl);
+  const texture = await loader.loadAsync(TEXTURE_URL);
   // Canvas format must be float16 for values above 1.0 to survive
   texture.type = THREE.HalfFloatType;
   texture.colorSpace = THREE.LinearSRGBColorSpace;

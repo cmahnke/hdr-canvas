@@ -11,6 +11,8 @@ import {
 } from "~/hdr-canvas/hdr-check";
 import { initModel } from "./hdr-three.js";
 import { initCanvas } from "./image-slider.js";
+import { initImageComparison } from "./image-comparison.js";
+import { MODEL_URL, IMAGE_URL } from "./paths.js";
 
 function setStatus(element: HTMLDivElement, status: boolean) {
   if (status) {
@@ -48,16 +50,16 @@ document.addEventListener("DOMContentLoaded", function () {
   // and SDR external screen), see https://github.com/cmahnke/hdr-canvas/issues/107.
   onDisplayChange(updateStatuses, { pollIntervalMs: 2000 });
 
+  initImageComparison();
+
   try {
-    const modelUrl = "glb/uranium.glb";
     const canvas = document.getElementById("canvas-renderer")! as HTMLCanvasElement;
-    initModel(canvas, modelUrl);
+    initModel(canvas, MODEL_URL);
   } catch {
     console.error("Failed to load model");
   }
 
-  const imageUrl = "images/sample.jpeg";
   const sliderCanvas = document.querySelector<HTMLCanvasElement>("#slider-canvas");
 
-  initCanvas(sliderCanvas!, new URL(imageUrl, window.location.href));
+  initCanvas(sliderCanvas!, new URL(IMAGE_URL, window.location.href));
 });

@@ -36,14 +36,25 @@
         </div>
       </div>
       <div class="model">
+        <h2>UltraHDR image vs. canvas</h2>
+        <table class="image-comparison">
+          <tbody>
+            <tr>
+              <td>image</td>
+              <td><img id="ultrahdr-image" src="images/red-ultrahdr.jpeg" alt="UltraHDR image rendered by the browser" /></td>
+            </tr>
+            <tr>
+              <td>canvas</td>
+              <td><canvas id="ultrahdr-canvas"></canvas></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="model">
         <h2>Three.js HDR</h2>
         <p>
           HDR support for the <code>canvas</code> element needs the browser flag <code>enable-experimental-web-platform-features</code> to
           be enabled. For example, open chrome://flags#enable-experimental-web-platform-features in Chrome to activate it.
-        </p>
-        <p>
-          The model's texture is a plain SDR JPEG (this Uranium GLB does not carry an UltraHDR texture), so it renders within the SDR range.
-          Tone mapping isn't enabled. If your browser doesn't support HDR canvases you'll just see a model with a black texture.
         </p>
         <canvas class="canvas-renderer" id="canvas-renderer" />
       </div>
