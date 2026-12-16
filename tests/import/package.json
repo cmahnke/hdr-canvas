@@ -4,8 +4,8 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "rimraf": "^6.1.4",
-    "rollup": "^4.70.2",
+    "rimraf": "^6.1.5",
+    "rollup": "^4.71.0",
     "rollup-plugin-dts": "^6.5.1"
   },
   "scripts": {
