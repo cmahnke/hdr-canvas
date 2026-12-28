@@ -1,5 +1,4 @@
 import * as THREE from "three/src/Three.js";
-import HDRWebGPURenderer from "~/hdr-canvas/three/HDRWebGPURenderer.js";
 import WebGPURenderer from "three/src/renderers/webgpu/WebGPURenderer.js";
 import { TextureLoader } from "three/src/loaders/TextureLoader.js";
 import { checkHDRCanvas } from "~/hdr-canvas/hdr-check";
@@ -26,7 +25,7 @@ declare global {
 const GPU_MAP_READ = 0x0001;
 const GPU_COPY_DST = 0x0008;
 
-let renderer: HDRWebGPURenderer | WebGPURenderer;
+let renderer: WebGPURenderer;
 let scene: THREE.Scene;
 let camera: THREE.OrthographicCamera;
 let verdict: VerifyVerdict = {
@@ -166,20 +165,10 @@ async function performReadback() {
 }
 
 async function run() {
-  const params = new URLSearchParams(window.location.search);
-  const mode = params.get("renderer") === "stock" ? "stock" : "hdr";
-  verdict.renderer = mode;
+  verdict.renderer = "stock";
   const canvas = document.getElementById("verify-canvas") as HTMLCanvasElement;
-  const stockLink = document.getElementById("stock-link") as HTMLAnchorElement;
-  stockLink.href = mode === "hdr" ? "./hdr-verify.html?renderer=stock" : "./hdr-verify.html";
-  stockLink.textContent =
-    mode === "hdr" ? "Run with the stock WebGPURenderer (srgb + extended)" : "Run with the rec2100-hlg backend (HDRWebGPURenderer)";
   try {
-    if (mode === "hdr") {
-      renderer = new HDRWebGPURenderer({ canvas, antialias: true, outputType: THREE.HalfFloatType });
-    } else {
-      renderer = new WebGPURenderer({ canvas, antialias: true, outputType: THREE.HalfFloatType });
-    }
+    renderer = new WebGPURenderer({ canvas, antialias: true, outputType: THREE.HalfFloatType });
     renderer.setPixelRatio(1);
     renderer.setSize(CANVAS_WIDTH, CANVAS_HEIGHT);
     // Linear output color space: material values pass through without encoding

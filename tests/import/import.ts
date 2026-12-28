@@ -16,8 +16,6 @@ import {
   getHdrOptions,
   getWcgOptions
 } from "hdr-canvas";
-import HDRWebGPUBackend from "hdr-canvas/three/HDRWebGPUBackend.js";
-import HDRWebGPURenderer from "hdr-canvas/three/HDRWebGPURenderer.js";
 
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 (window as any).checkHDR = checkHDR;
@@ -34,6 +32,3 @@ import HDRWebGPURenderer from "hdr-canvas/three/HDRWebGPURenderer.js";
 (window as any).resetGetContext = resetGetContext;
 (window as any).getHdrOptions = getHdrOptions;
 (window as any).getWcgOptions = getWcgOptions;
-
-(window as any).HDRWebGPUBackend = HDRWebGPUBackend;
-(window as any).HDRWebGPURenderer = HDRWebGPURenderer;

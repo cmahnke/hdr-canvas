@@ -2,7 +2,7 @@
   "plugins": ["node_modules/better-docs/typescript", "node_modules/jsdoc/plugins/markdown"],
   "recurseDepth": 10,
   "source": {
-    "include": ["src", "three"],
+    "include": ["src"],
     "includePattern": "\\.(jsx|js|ts|tsx)$",
     "exclude": ["node_modules", "site", "dist", "jsdoc"],
     "excludePattern": "(out|node_modules|tests|dist|site|jsdoc)\\/.+"

@@ -169,6 +169,71 @@ export function checkHDRCanvas(): boolean {
   }
 }
 
+/**
+ * Minimal WebGPU surface used by {@link checkWebGPUHDRCanvas}, avoiding a dependency on WebGPU TS types.
+ *
+ * @ignore
+ */
+interface WebGPUCanvasConfigurationLike {
+  format?: string;
+  toneMapping?: { mode?: string };
+}
+
+interface WebGPUContextLike {
+  configure: (config: Record<string, unknown>) => void;
+  getConfiguration?: () => WebGPUCanvasConfigurationLike | undefined;
+}
+
+type WebGPUAdapterLike = { requestDevice: () => Promise<unknown> };
+type WebGPULike = { requestAdapter: () => Promise<WebGPUAdapterLike | null> };
+
+/**
+ * Checks whether a WebGPU canvas actually accepts an `rgba16float` format
+ * with extended tone mapping, by configuring a throwaway canvas and reading
+ * the effective configuration back. Feature presence alone is not sufficient:
+ * Safari silently ignores the requested pixel format when
+ * `toneMapping.mode` is `extended` (https://bugs.webkit.org/show_bug.cgi?id=333331),
+ * rendering HDR content clipped to SDR instead.
+ *
+ * Note the canvas also needs `dynamic-range-limit: unlimited` in CSS for the
+ * compositor to display the extended range.
+ *
+ * @returns {Promise<boolean>} `true` only if the extended configuration survives.
+ */
+export async function checkWebGPUHDRCanvas(): Promise<boolean> {
+  try {
+    if (typeof navigator === "undefined" || typeof document === "undefined") {
+      return false;
+    }
+    const gpu = (navigator as Navigator & { gpu?: WebGPULike }).gpu;
+    if (gpu === undefined) {
+      return false;
+    }
+    const adapter = await gpu.requestAdapter();
+    if (adapter === null) {
+      return false;
+    }
+    const device = await adapter.requestDevice();
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("webgpu") as unknown as WebGPUContextLike | null;
+    if (context === null) {
+      return false;
+    }
+    // GPUTextureUsage.RENDER_ATTACHMENT (0x10) | COPY_SRC (0x04)
+    context.configure({
+      device,
+      format: "rgba16float",
+      usage: 0x10 | 0x04,
+      alphaMode: "premultiplied",
+      toneMapping: { mode: "extended" }
+    });
+    const config = context.getConfiguration?.();
+    return config?.format === "rgba16float" && config?.toneMapping?.mode === "extended";
+  } catch {
+    return false;
+  }
+}
+
 /** Check if Float16Array is supported, to be used in {ImageData}
  * @returns {boolean}
  */

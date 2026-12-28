@@ -2,8 +2,7 @@ import * as THREE from "three/src/Three.js";
 import WebGPURenderer from "three/src/renderers/webgpu/WebGPURenderer.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import WebGPU from "~/hdr-canvas/three/WebGPU.js";
-import { checkHDRCanvas } from "~/hdr-canvas/hdr-check";
+import { checkDynamicRangeHigh, checkHDRCanvas, checkWebGPUHDRCanvas } from "~/hdr-canvas/hdr-check";
 import { createUltraHDRTextureApplier, type UltraHDRTextureApplier } from "./ultrahdr-texture.js";
 
 let scene: THREE.Scene,
@@ -23,7 +22,8 @@ export function initModel(
   canvas: HTMLCanvasElement,
   modelUrl: string,
   boostSlider?: HTMLInputElement | null,
-  boostValue?: HTMLElement | null
+  boostValue?: HTMLElement | null,
+  boostHint?: HTMLElement | null
 ) {
   if (canvas === null || canvas === undefined) {
     console.log("Model canvas is null!");
@@ -51,6 +51,13 @@ export function initModel(
         .catch((error) => console.error("Failed to apply boost to UltraHDR textures", error));
     }, BOOST_DEBOUNCE_MS);
   };
+  // True HDR requires the WebGPU canvas to actually accept rgba16float with
+  // extended tone mapping (Safari ignores the format, WebKit bug 333331) on an
+  // HDR-capable display/canvas. Without it the HDR texture would render
+  // clipped through an SDR output, so the original SDR texture is kept.
+  const hdrCapablePromise = (async (): Promise<boolean> =>
+    (await checkWebGPUHDRCanvas()) && (checkHDRCanvas() || checkDynamicRangeHigh()))();
+
   renderBoostLabel();
   boostSlider?.addEventListener("input", () => {
     renderBoostLabel();
@@ -93,6 +100,10 @@ export function initModel(
       // stay usable while the replacement decodes. The boost slider re-applies
       // the gain map with a slider-driven weight (debounced re-decode).
       void (async () => {
+        if (!(await hdrCapablePromise)) {
+          // No HDR output path: keep the loader's SDR texture untouched.
+          return;
+        }
         textureApplier = await createUltraHDRTextureApplier(gltf, new URL(modelUrl, window.location.href));
         const appliedWeight = currentWeight();
         await textureApplier.update({ weight: appliedWeight });
@@ -112,48 +123,53 @@ export function initModel(
     }
   );
 
-  // Add alpha: true for transparency
+  void (async () => {
+    const hdrCapable = await hdrCapablePromise;
+    if (hdrCapable) {
+      // Stock three delivers an HDR canvas (float16 + extended tone mapping) via `outputType`.
+      // No tone mapping: HDR texture values above SDR white must reach the display
+      // unmodified (the WebGPU canvas is configured with extended tone mapping via
+      // `outputType`, which is the display side of the canvas, not a material
+      // tone mapping operator).
+      renderer = new WebGPURenderer({ canvas: canvas, antialias: true, outputType: THREE.HalfFloatType });
+      renderer.toneMapping = THREE.NoToneMapping;
+    } else {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+      if (boostSlider) {
+        boostSlider.disabled = true;
+      }
+      if (boostHint) {
+        boostHint.textContent = "HDR output unavailable in this browser — showing SDR";
+      }
+    }
+    const parentWidth = renderer.domElement.parentElement!.clientWidth;
+    const parentHeight = renderer.domElement.parentElement!.clientHeight;
 
-  if (checkHDRCanvas() && WebGPU.isAvailable()) {
-    // Stock three delivers an HDR canvas (float16 + extended tone mapping) via `outputType`
-    renderer = new WebGPURenderer({ canvas: canvas, antialias: true, outputType: THREE.HalfFloatType });
-  } else if (WebGPU.isAvailable()) {
-    renderer = new WebGPURenderer({ canvas: canvas });
-  } else {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-  }
-  const parentWidth = renderer.domElement.parentElement!.clientWidth;
-  const parentHeight = renderer.domElement.parentElement!.clientHeight;
+    camera = new THREE.PerspectiveCamera(40, parentWidth / parentHeight, 0.25, 20);
 
-  camera = new THREE.PerspectiveCamera(40, parentWidth / parentHeight, 0.25, 20);
+    camera.position.set(0, 6, 10);
+    camera.lookAt(0, 0, 0);
 
-  camera.position.set(0, 6, 10);
-  camera.lookAt(0, 0, 0);
+    const ratio = window.devicePixelRatio || 1;
+    renderer.setPixelRatio(ratio);
 
-  const ratio = window.devicePixelRatio || 1;
-  renderer.setPixelRatio(ratio);
-  // No tone mapping: HDR texture values above SDR white must reach the display
-  // unmodified (the WebGPU canvas is configured with extended tone mapping via
-  // `outputType` in the HDR branch below, which is the display side of the
-  // canvas, not a material tone mapping operator).
-  renderer.toneMapping = THREE.NoToneMapping;
+    renderer.setSize(parentWidth, parentHeight);
+    renderer.setAnimationLoop(animate);
+    renderer.setClearColor(0x000000, 0);
+    controls = new OrbitControls(camera, renderer.domElement);
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.05;
+    controls.minPolarAngle = 0;
+    controls.maxPolarAngle = Math.PI * 0.5;
+    controls.maxDistance = 18;
+    controls.minDistance = 4;
 
-  renderer.setSize(parentWidth, parentHeight);
-  renderer.setAnimationLoop(animate);
-  renderer.setClearColor(0x000000, 0);
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.05;
-  controls.minPolarAngle = 0;
-  controls.maxPolarAngle = Math.PI * 0.5;
-  controls.maxDistance = 18;
-  controls.minDistance = 4;
-
-  window.addEventListener("resize", () => {
-    camera.aspect = canvas.parentElement!.clientWidth / canvas.parentElement!.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(canvas.parentElement!.clientWidth, canvas.parentElement!.clientHeight);
-  });
+    window.addEventListener("resize", () => {
+      camera.aspect = canvas.parentElement!.clientWidth / canvas.parentElement!.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(canvas.parentElement!.clientWidth, canvas.parentElement!.clientHeight);
+    });
+  })().catch((error) => console.error("Failed to initialize renderer", error));
 }
 
 function animate() {

@@ -22,11 +22,10 @@
     "typeRoots": ["./node_modules/@types"],
     "lib": ["es2025"],
     "paths": {
-      "~/hdr-canvas/three/*": ["./three/*"],
       "~/hdr-canvas/*": ["./src/*"],
       "three": ["./node_modules/@types/three"]
     }
   },
   "include": ["./src/**/*", "./tests/site/**/*", "./tests/*"],
-  "exclude": ["node_modules", "**/*.spec.ts", "three/**/*"]
+  "exclude": ["node_modules", "**/*.spec.ts"]
 }

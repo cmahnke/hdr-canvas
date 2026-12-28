@@ -4,6 +4,7 @@ export {
   checkHDR,
   checkHDRVideo,
   checkHDRCanvas,
+  checkWebGPUHDRCanvas,
   checkFloat16Array,
   checkHDRBitDepth,
   checkWCG,

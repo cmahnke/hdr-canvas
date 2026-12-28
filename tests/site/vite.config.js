@@ -24,10 +24,6 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /~\/hdr-canvas\/three/,
-        replacement: resolve(__dirname, "../../three")
-      },
-      {
         find: /~\/hdr-canvas/,
         replacement: resolve(__dirname, "../../src")
       },

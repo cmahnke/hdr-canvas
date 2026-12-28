@@ -65,7 +65,8 @@ document.addEventListener("DOMContentLoaded", function () {
   try {
     const canvas = document.getElementById("canvas-renderer")! as HTMLCanvasElement;
     const boostValue = document.getElementById("boost-value");
-    initModel(canvas, MODEL_URL, boostSlider, boostValue);
+    const boostHint = document.getElementById("boost-hint");
+    initModel(canvas, MODEL_URL, boostSlider, boostValue, boostHint);
   } catch {
     console.error("Failed to load model");
   }

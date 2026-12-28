@@ -26,6 +26,7 @@ export function initUltraHDRBreakdown(
   const colorSpace = getColorSpace();
   let context: CanvasRenderingContext2D | null | undefined;
   let started = false;
+  let hdr2dCapable = hdr;
   let boostTimer: ReturnType<typeof setTimeout> | undefined;
   let chain: Promise<unknown> = Promise.resolve();
 
@@ -37,6 +38,21 @@ export function initUltraHDRBreakdown(
   const ensureContext = (): CanvasRenderingContext2D | null => {
     if (context === undefined) {
       context = (hdr ? initUltraHDRCanvas(canvas as HDRHTMLCanvasElement, colorSpace) : null) ?? canvas.getContext("2d");
+      if (hdr && context !== null) {
+        // Safari may accept a float16 context request but silently fall back
+        // to an 8-bit canvas (attrs then report colorType "uint8"), which
+        // would clip the HDR image. Only render HDR if float16 was granted.
+        try {
+          const attrs = (
+            context as CanvasRenderingContext2D & { getContextAttributes?: () => Record<string, unknown> }
+          ).getContextAttributes?.();
+          if (attrs && "colorType" in attrs && attrs.colorType !== "float16") {
+            hdr2dCapable = false;
+          }
+        } catch {
+          // Keep the feature-check result.
+        }
+      }
     }
     return context;
   };
@@ -61,7 +77,7 @@ export function initUltraHDRBreakdown(
       showFallback();
       return;
     }
-    if (hdr) {
+    if (hdr && hdr2dCapable) {
       const image = await loadUltraHDRImage(imageUrl, { colorSpace, weight });
       const data = image?.getImageData();
       if (data !== null && data !== undefined) {

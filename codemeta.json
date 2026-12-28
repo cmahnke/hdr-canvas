@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "hdr-canvas",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "dateReleased": "2026-12-28",
   "description": "HDR capable HTML canvas",
   "identifier": "https://github.com/cmahnke/hdr-canvas",

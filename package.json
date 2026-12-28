@@ -1,6 +1,6 @@
 {
   "name": "@projektemacher/hdr-canvas",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "HDR capable HTML canvas",
   "main": "dist/hdr-canvas.js",
   "module": "dist/hdr-canvas.js",
@@ -10,8 +10,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/hdr-canvas.js",
       "default": "./dist/hdr-canvas.js"
-    },
-    "./three/*": "./three/*"
+    }
   },
   "files": [
     "dist/hdr-canvas.d.ts",
@@ -21,7 +20,6 @@
     "dist/hdr-canvas.min.js.map",
     "dist/index.d.ts",
     "dist/@types",
-    "three",
     "src",
     "docs",
     "scripts",
@@ -49,7 +47,7 @@
     "site": "npm run jsdoc && vite -c tests/site/vite.config.js build",
     "clean": "rimraf ./dist ./build",
     "format": "prettier . --check",
-    "jsdoc": "jsdoc -c jsdoc.config.json -r .",
+    "jsdoc": "rimraf ./tests/site/public/jsdoc && jsdoc -c jsdoc.config.json -r .",
     "test": "vitest --config tests/site/vite.config.js",
     "test:hdr": "node scripts/browser-hdr-test.mjs",
     "gen:ultrahdr": "node scripts/gen-ultrahdr-test-image.mjs",
