@@ -48,6 +48,9 @@ export default defineConfig({
   test: {
     include: ["../../tests/*.test.*"],
     exclude: ["../../node_modules/**"],
-    globalSetup: resolve(__dirname, "../version-check.ts")
+    globalSetup: resolve(__dirname, "../version-check.ts"),
+    // The UltraHDR tests decode 4096x4096 images, which exceeds the default
+    // 5s timeout on slower CI runners
+    testTimeout: 60000
   }
 });

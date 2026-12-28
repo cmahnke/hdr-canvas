@@ -161,7 +161,7 @@ describe("createUltraHDRDataTexture", () => {
       maximum = Math.max(maximum, decodeHalf(data[index]), decodeHalf(data[index + 1]), decodeHalf(data[index + 2]));
     }
     expect(maximum).toBeGreaterThan(4.3);
-  }, 60000);
+  });
 });
 
 /**
