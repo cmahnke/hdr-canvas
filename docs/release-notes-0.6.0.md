@@ -65,8 +65,10 @@ if ((await checkWebGPUHDRCanvas()) && (checkHDRCanvas() || checkDynamicRangeHigh
   - Configures a throwaway WebGPU canvas with `rgba16float` + extended tone mapping and reads the effective configuration back, so browsers that silently downgrade the format (Safari, [WebKit bug 333331](https://bugs.webkit.org/show_bug.cgi?id=333331)) are correctly reported as incapable instead of rendering a clipped SDR blend. Exported from the package entry point alongside the other `check*` helpers.
 - Demo site and examples
   - The Three.js model now only replaces its base color texture with the gain-decoded HDR version when the probe passes; otherwise the original SDR texture is kept and the boost slider is disabled with an explanatory hint. All HDR canvases carry `dynamic-range-limit: unlimited`.
-  - New gain-map boost slider (with reset) under the model; it re-decodes the model texture and the breakdown UltraHDR preview with the slider weight (debounced). The breakdown preview is now a float16 canvas that follows the same slider and falls back to SDR cleanly, at the full width of the other example boxes.
+  - New gain-map boost slider (with reset) under the model; it re-decodes the model texture and the breakdown UltraHDR preview with the slider weight (debounced). The breakdown preview is now a float16 canvas that follows the same slider and falls back to SDR cleanly, at the full width of the other example boxes. In Safari it shows a hint that float16 canvas support is behind a feature flag (`WebKitExperimentalCanvasPixelFormatEnabled`) while the WebGPU model path is unaffected.
   - `hdr-verify.html` now always uses the stock renderer (the `rec2100-hlg` A/B toggle was dropped with the custom renderer).
 - Docs
   - Generated JSDoc is now regenerated into a cleaned destination (`npm run jsdoc` wipes the output directory first), so removed sources no longer leave orphaned pages behind.
+- Fixes
+  - `checkFloat16Array()` caches its result and no longer logs to the console when unsupported (previously it repeated `console.error` on every probe, e.g. in Safari where the float16 `ImageData` constructor throws "Illegal constructor").
 - Version bump 0.5.0 to 0.6.0, including `CITATION.cff` and `codemeta.json` sync (release date 2026-12-28).

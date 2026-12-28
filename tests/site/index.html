@@ -98,6 +98,11 @@
                 UltraHDR — 4096×4096, 3.30 MB. SDR base + gain map (ISO 21496-1) in one JPEG; this is the texture in the GLB. The canvas
                 preview follows the gain-map boost slider above.
               </figcaption>
+              <p class="breakdown-safari-warning" id="breakdown-safari-warning" hidden>
+                Safari: the HDR preview needs float16 canvas support, which is behind a feature flag
+                (<code>WebKitExperimentalCanvasPixelFormatEnabled</code>) in stable Safari — enable it under Settings → Advanced → Feature
+                Flags (or use Safari Technology Preview). The 3D model above is unaffected.
+              </p>
             </figure>
           </div>
           <table class="ultrahdr-metadata">

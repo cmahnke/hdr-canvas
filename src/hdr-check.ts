@@ -235,16 +235,25 @@ export async function checkWebGPUHDRCanvas(): Promise<boolean> {
 }
 
 /** Check if Float16Array is supported, to be used in {ImageData}
+ * The result is cached: support does not change at runtime, and probing on
+ * every call would spam the console on browsers without it (e.g. Safari,
+ * where the ImageData constructor throws "Illegal constructor").
+ *
  * @returns {boolean}
  */
+let float16ArraySupported: boolean | undefined;
+
 export function checkFloat16Array(): boolean {
+  if (float16ArraySupported !== undefined) {
+    return float16ArraySupported;
+  }
   try {
     new ImageData(new Float16Array(4) as any, 1, 1, { pixelFormat: "rgba-float16" } as any);
-  } catch (e) {
-    console.error("Browser doesn't support Float16Array", e);
-    return false;
+    float16ArraySupported = true;
+  } catch {
+    float16ArraySupported = false;
   }
-  return true;
+  return float16ArraySupported;
 }
 
 /** Check if the supported bit depth is larger then 8

@@ -1,4 +1,5 @@
 import { checkHDRCanvas } from "~/hdr-canvas/hdr-check";
+import { isSafari } from "~/hdr-canvas/browser";
 import { Float16Image } from "~/hdr-canvas/Float16Image";
 import { initUltraHDRCanvas, loadUltraHDRImage } from "~/hdr-canvas/ultrahdr";
 import type { HDRHTMLCanvasElement } from "~/hdr-canvas/types/HDRCanvas.d.ts";
@@ -24,6 +25,14 @@ export function initUltraHDRBreakdown(
 ): void {
   const hdr = checkHDRCanvas();
   const colorSpace = getColorSpace();
+  // Shown in Safari regardless of capability: float16 canvas support there is
+  // flag-gated, so the hint explains the feature flag even when it is enabled.
+  if (isSafari()) {
+    const warning = document.getElementById("breakdown-safari-warning");
+    if (warning) {
+      warning.hidden = false;
+    }
+  }
   let context: CanvasRenderingContext2D | null | undefined;
   let started = false;
   let hdr2dCapable = hdr;
