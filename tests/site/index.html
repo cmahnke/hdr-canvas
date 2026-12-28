@@ -56,7 +56,62 @@
           HDR support for the <code>canvas</code> element needs the browser flag <code>enable-experimental-web-platform-features</code> to
           be enabled. For example, open chrome://flags#enable-experimental-web-platform-features in Chrome to activate it.
         </p>
-        <canvas class="canvas-renderer" id="canvas-renderer" />
+        <canvas class="canvas-renderer" id="canvas-renderer"></canvas>
+        <details class="ultrahdr-details">
+          <summary>Texture breakdown: SDR base · gain map · UltraHDR</summary>
+          <p>
+            The model texture embedded in <code>glb/uranium.glb</code> is a single UltraHDR JPEG generated with
+            <code>npm run gen:ultrahdr-gltf</code> (libultrahdr scenario 4: compressed SDR base + compressed gain map JPEG): a tone-mapped
+            SDR base image (values capped at 1.0) plus the SDR image itself used as the colour gain map. The gain map multiplies the
+            highlights up to 4.92611× SDR white (HDR capacity 1–4.92611, min boost 1×). Browsers render the SDR base by default; this page
+            applies the gain map in JavaScript (see <code>ultrahdr-texture.ts</code>) so the values above 1.0 reach the HDR canvas.
+          </p>
+          <div class="ultrahdr-previews">
+            <figure>
+              <img src="images/3DModel/uranium-sdr.jpg" loading="lazy" alt="SDR base texture of the model (tone-mapped, no HDR headroom)" />
+              <figcaption>SDR base — 4096×4096, 1.65 MB. What SDR displays and plain glTF loaders see.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/3DModel/gainmap.jpg" loading="lazy" alt="Gain map image: bright areas are boosted most in HDR" />
+              <figcaption>
+                Gain map — 4096×4096 colour (the SDR image itself), 1.55 MB. Bright areas boost up to 4.92611×; dark areas stay at 1×.
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="images/3DModel/uranium-ultrahdr.jpg"
+                loading="lazy"
+                alt="UltraHDR texture combining SDR base and gain map in a single JPEG"
+              />
+              <figcaption>
+                UltraHDR — 4096×4096, 3.30 MB. SDR base + gain map (ISO 21496-1) in one JPEG; this is the texture in the GLB.
+              </figcaption>
+            </figure>
+          </div>
+          <table class="ultrahdr-metadata">
+            <caption>
+              Gain map metadata (<code>images/3DModel/metadata.cfg</code>)
+            </caption>
+            <tbody>
+              <tr>
+                <th scope="row">maxContentBoost</th>
+                <td>4.92611×</td>
+              </tr>
+              <tr>
+                <th scope="row">minContentBoost</th>
+                <td>1×</td>
+              </tr>
+              <tr>
+                <th scope="row">HDR capacity</th>
+                <td>1 – 4.92611</td>
+              </tr>
+              <tr>
+                <th scope="row">gamma / offsets</th>
+                <td>1 / 0 / 0</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
       </div>
       <div class="model">
         <h2>HDR canvas verification</h2>

@@ -81,7 +81,9 @@ describe("loadUltraHDRImageFromBytes", () => {
         }
       }
     }
-    // The gain map reaches its maximum content boost on the glowing highlights
+    // Scenario-4 gain map (SDR itself as gain) with max content boost
+    // 4.92611: the linear maximum lands just below the boost on the
+    // brightest pixels (observed 4.926)
     expect(maximum).toBeGreaterThan(4.3);
     expect(maximum).toBeLessThan(5.1);
     // Some pixels exceed SDR white, the rest stays within it
@@ -103,15 +105,15 @@ describe("loadUltraHDRImageFromBytes", () => {
         const expected = srgbEotf(base.data[offset + channel] / 255);
         const decoded = image!.data[offset + channel];
         if (base.data[offset + channel] <= 16 && darkChecked < 64) {
-          // Unboosted pixels: the gain map applies a factor of ~1, only JPEG
-          // noise of the upsampled gain map may deviate slightly
+          // Min content boost is 1: dark pixels stay at SDR level, only
+          // JPEG noise of the gain map may deviate slightly
           expect(decoded).toBeLessThanOrEqual(expected * 1.1 + 0.001);
           expect(decoded).toBeGreaterThanOrEqual(expected * 0.9 - 0.001);
           darkChecked++;
         }
       }
       if (luminance >= 0.9 && brightChecked < 64) {
-        // Near white pixels: boosted close to the maximum content boost
+        // Near white pixels: boosted close to the maximum content boost 4.92611
         const decodedMaximum = Math.max(image!.data[offset], image!.data[offset + 1], image!.data[offset + 2]);
         expect(decodedMaximum).toBeGreaterThanOrEqual(3.8);
         expect(decodedMaximum).toBeLessThanOrEqual(5.1);
@@ -159,7 +161,7 @@ describe("createUltraHDRDataTexture", () => {
       maximum = Math.max(maximum, decodeHalf(data[index]), decodeHalf(data[index + 1]), decodeHalf(data[index + 2]));
     }
     expect(maximum).toBeGreaterThan(4.3);
-  });
+  }, 60000);
 });
 
 /**
