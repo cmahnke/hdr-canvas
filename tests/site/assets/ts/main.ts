@@ -12,7 +12,8 @@ import {
 import { initModel } from "./hdr-three.js";
 import { initCanvas } from "./image-slider.js";
 import { initImageComparison } from "./image-comparison.js";
-import { MODEL_URL, IMAGE_URL } from "./paths.js";
+import { initUltraHDRBreakdown } from "./ultrahdr-breakdown.js";
+import { MODEL_URL, MODEL_TEXTURE_URL, IMAGE_URL } from "./paths.js";
 
 function setStatus(element: HTMLDivElement, status: boolean) {
   if (status) {
@@ -52,11 +53,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
   initImageComparison();
 
+  const boostSlider = document.getElementById("boost-slider") as HTMLInputElement | null;
+  const boostReset = document.getElementById("boost-reset");
+  boostReset?.addEventListener("click", () => {
+    if (boostSlider !== null) {
+      boostSlider.value = "1";
+      // Both consumers (3D model and breakdown preview) listen for "input".
+      boostSlider.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
   try {
     const canvas = document.getElementById("canvas-renderer")! as HTMLCanvasElement;
-    initModel(canvas, MODEL_URL);
+    const boostValue = document.getElementById("boost-value");
+    initModel(canvas, MODEL_URL, boostSlider, boostValue);
   } catch {
     console.error("Failed to load model");
+  }
+
+  const breakdownCanvas = document.getElementById("ultrahdr-breakdown-canvas") as HTMLCanvasElement | null;
+  if (breakdownCanvas !== null) {
+    const breakdownImg = document.getElementById("ultrahdr-breakdown-img") as HTMLImageElement | null;
+    const breakdownDetails = document.querySelector<HTMLDetailsElement>(".ultrahdr-details");
+    initUltraHDRBreakdown(breakdownCanvas, breakdownImg, new URL(MODEL_TEXTURE_URL, window.location.href), boostSlider, breakdownDetails);
   }
 
   const sliderCanvas = document.querySelector<HTMLCanvasElement>("#slider-canvas");

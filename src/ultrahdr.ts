@@ -59,6 +59,15 @@ export interface UltraHDROptions {
    * Defaults to `Infinity`, meaning the full gain map is applied.
    */
   headroom?: number;
+  /**
+   * Gain weight exponent, applied directly as `gainFactor = 2^(logBoost * weight)`.
+   * `0` returns the SDR base unchanged, `1` applies the full encoded gain map,
+   * values above `1` exaggerate the gain map (highlights exceed the encoded
+   * maximum boost; pixels at minimum boost stay at SDR level). When set, it
+   * takes precedence over `headroom`. Negative and non-finite values are
+   * clamped / treated as `0` / `1` respectively.
+   */
+  weight?: number;
   /** Output color space, see {@link UltraHDRColorSpace}. Defaults to `srgb`, or `display-p3` on Safari. */
   colorSpace?: UltraHDRColorSpace;
 }
@@ -435,6 +444,12 @@ export async function loadUltraHDRImageFromBytes(bytes: Uint8Array, options?: Ul
     colorSpace === "display-p3" ? BT709_TO_P3 : colorSpace === "rec2100-hlg" || colorSpace === "rec2100-pq" ? BT709_TO_BT2100 : undefined;
 
   const weight = (() => {
+    if (options?.weight !== undefined) {
+      if (!Number.isFinite(options.weight)) {
+        return 1;
+      }
+      return Math.max(0, options.weight);
+    }
     const headroom = options?.headroom ?? Number.POSITIVE_INFINITY;
     const logHeadroom = Math.log2(Math.max(1, headroom));
     if (metadata.hdrCapacityMax <= metadata.hdrCapacityMin) {

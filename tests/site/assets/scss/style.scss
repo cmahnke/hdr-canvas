@@ -64,9 +64,62 @@ body {
   }
 }
 
+.model-boost {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 70%;
+  margin-top: 0.8rem;
+
+  .boost-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  label {
+    font-weight: bold;
+
+    span {
+      font-weight: normal;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  button {
+    background: white;
+    border: 1px solid rgb(0 0 0 / 30%);
+    border-radius: 0.4rem;
+    cursor: pointer;
+    font: inherit;
+    padding: 0.15rem 0.6rem;
+
+    &:hover {
+      background: rgb(0 0 0 / 6%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid black;
+      outline-offset: 1px;
+    }
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: black;
+  }
+
+  .boost-hint {
+    font-size: 0.9em;
+    opacity: 0.75;
+  }
+}
+
 .ultrahdr-details {
+  box-sizing: border-box;
   margin-top: 1rem;
-  max-width: 70%;
+  width: 100%;
   border: 1px solid rgb(0 0 0 / 20%);
   border-radius: 0.8rem;
   padding: 0.8rem 1rem;
@@ -92,10 +145,17 @@ body {
       border-radius: 0.6rem;
       overflow: hidden;
 
-      img {
+      img,
+      .ultrahdr-breakdown-canvas {
         display: block;
         width: 100%;
         height: auto;
+      }
+
+      // The display block above would override the hidden attribute, stacking
+      // the breakdown canvas and its img fallback (double height, black area).
+      [hidden] {
+        display: none !important;
       }
 
       figcaption {

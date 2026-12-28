@@ -91,6 +91,38 @@ describe("loadUltraHDRImageFromBytes", () => {
     expect(boosted).toBeLessThan(image!.data.length);
   });
 
+  test("scales the gain map with the weight option, including beyond the encoded boost", async () => {
+    const maximumForWeight = async (weight: number): Promise<number> => {
+      const weighted = await loadUltraHDRImageFromBytes(imageBytes!, { colorSpace: "linear-srgb", weight });
+      expect(weighted).toBeDefined();
+      let maximum = 0;
+      for (let index = 0; index < weighted!.data.length; index += 4) {
+        for (let channel = 0; channel < 3; channel++) {
+          maximum = Math.max(maximum, weighted!.data[index + channel]);
+        }
+      }
+      return maximum;
+    };
+    // Weight 0: SDR base only (linear values capped at 1)
+    const maximumWeight0 = await maximumForWeight(0);
+    expect(maximumWeight0).toBeGreaterThan(0.8);
+    expect(maximumWeight0).toBeLessThanOrEqual(1.01);
+    // Weight 0.5: gain halved in log space, max ~ sqrt(4.92611)
+    const maximumWeightHalf = await maximumForWeight(0.5);
+    expect(maximumWeightHalf).toBeGreaterThan(1.8);
+    expect(maximumWeightHalf).toBeLessThan(2.6);
+    // Weight 1: full encoded gain map; weight 2: gain squared (~24x max)
+    const maximumWeight1 = await maximumForWeight(1);
+    expect(maximumWeight1).toBeGreaterThan(4.3);
+    expect(maximumWeight1).toBeLessThan(5.1);
+    const maximumWeight2 = await maximumForWeight(2);
+    expect(maximumWeight2).toBeGreaterThan(15);
+    expect(maximumWeight2).toBeLessThan(30);
+    expect(maximumWeight0).toBeLessThan(maximumWeightHalf);
+    expect(maximumWeightHalf).toBeLessThan(maximumWeight1);
+    expect(maximumWeight1).toBeLessThan(maximumWeight2);
+  }, 60000);
+
   test("matches the SDR base in dark areas and boosts bright ones", async () => {
     const base = await decodeImageData(imageBytes!);
     let darkChecked = 0;

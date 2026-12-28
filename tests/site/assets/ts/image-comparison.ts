@@ -4,7 +4,7 @@ import { initUltraHDRCanvas, loadUltraHDRImage, type UltraHDRColorSpace } from "
 import type { HDRHTMLCanvasElement } from "~/hdr-canvas/types/HDRCanvas.d.ts";
 import { ULTRAHDR_IMAGE_URL } from "./paths.js";
 
-function getColorSpace(): Exclude<UltraHDRColorSpace, "linear-srgb"> {
+export function getColorSpace(): Exclude<UltraHDRColorSpace, "linear-srgb"> {
   const value = new URLSearchParams(window.location.search).get("colorspace");
   if (value === "p3") {
     return "display-p3";

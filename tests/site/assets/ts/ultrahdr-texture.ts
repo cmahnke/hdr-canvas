@@ -146,22 +146,36 @@ function resolveImageIndex(gltf: GLTF, map: THREE.Texture): number | undefined {
 type TexturedMaterial = THREE.Material & { map?: THREE.Texture | null; needsUpdate: boolean };
 
 /**
- * Replaces the base color textures of a loaded GLTF model with their UltraHDR
- * versions: the embedded images are decoded via `loadUltraHDRImage()` (gain map
- * applied) and assigned as half float textures with linear data, so HDR capable
- * renderers (WebGPU, float16 canvas, `NoToneMapping`) display the extended
- * values. Images without gain map metadata are left untouched, and models keep
- * rendering with their original SDR textures until the replacement is applied.
+ * Re-appliable UltraHDR texture replacement for a loaded GLTF model. The GLB
+ * is fetched and its usages collected once; each `update()` re-decodes the
+ * embedded images with the given options (e.g. a slider-driven gain `weight`)
+ * and swaps the material textures, disposing the previous HDR textures only
+ * after their replacements are ready. Updates are serialized: a call made
+ * while a previous decode is still running queues behind it.
+ */
+export interface UltraHDRTextureApplier {
+  /**
+   * Re-decodes the model textures with the given options and assigns them.
+   *
+   * @param {UltraHDROptions} [options] - Optional settings, see {@link UltraHDROptions}.
+   * @returns {Promise<THREE.Texture[]>} The created HDR textures.
+   */
+  update(options?: UltraHDROptions): Promise<THREE.Texture[]>;
+}
+
+/**
+ * Creates an {@link UltraHDRTextureApplier} for a loaded GLTF model. Fetches
+ * the GLB once and records every material map usage; call `update()` to apply
+ * (or re-apply, e.g. after a boost slider change) the decoded HDR textures.
  *
  * @param {GLTF} gltf - The GLTFLoader result.
  * @param {URL} modelUrl - The URL the model was loaded from, used to re-fetch the GLB for image extraction.
- * @param {UltraHDROptions} [options] - Optional settings, see {@link UltraHDROptions}.
- * @returns {Promise<THREE.Texture[]>} The created HDR textures.
+ * @returns {Promise<UltraHDRTextureApplier>} The applier, ready for `update()` calls.
  */
-export async function applyUltraHDRTextures(gltf: GLTF, modelUrl: URL, options?: UltraHDROptions): Promise<THREE.Texture[]> {
+export async function createUltraHDRTextureApplier(gltf: GLTF, modelUrl: URL): Promise<UltraHDRTextureApplier> {
   const response = await fetch(modelUrl);
   if (!response.ok) {
-    return [];
+    return { update: async () => [] };
   }
   const images = await extractGlbImages(await response.arrayBuffer(), modelUrl);
   const byIndex = new Map(images.map((image) => [image.index, image]));
@@ -190,41 +204,85 @@ export async function applyUltraHDRTextures(gltf: GLTF, modelUrl: URL, options?:
     }
   });
 
-  // Decode every distinct image used as a map. Images without gain map data
-  // stay out of the map, their materials keep the original SDR texture.
-  const replaced = new Map<number, THREE.DataTexture>();
-  for (const { imageIndex } of usages) {
-    if (imageIndex === undefined || replaced.has(imageIndex) || !byIndex.has(imageIndex)) {
-      continue;
+  let current = new Map<number, THREE.DataTexture>();
+  let originalsDisposed = false;
+  let chain: Promise<unknown> = Promise.resolve();
+
+  async function runUpdate(options?: UltraHDROptions): Promise<THREE.Texture[]> {
+    // Decode every distinct image used as a map. Images without gain map data
+    // stay out of the map, their materials keep the original SDR texture.
+    const replaced = new Map<number, THREE.DataTexture>();
+    for (const { imageIndex } of usages) {
+      if (imageIndex === undefined || replaced.has(imageIndex) || !byIndex.has(imageIndex)) {
+        continue;
+      }
+      const image = byIndex.get(imageIndex)!;
+      if (image.mimeType !== undefined && image.mimeType !== "image/jpeg") {
+        continue;
+      }
+      const decoded = await loadUltraHDRImageFromBytes(image.bytes, { ...options, colorSpace: "linear-srgb" });
+      if (decoded === undefined) {
+        continue;
+      }
+      replaced.set(imageIndex, createUltraHDRDataTexture(decoded));
     }
-    const image = byIndex.get(imageIndex)!;
-    if (image.mimeType !== undefined && image.mimeType !== "image/jpeg") {
-      continue;
+
+    const created: THREE.Texture[] = [];
+    const replacedMaps = new Map<THREE.Texture, number>();
+    for (const { material, map, imageIndex } of usages) {
+      const texture = imageIndex !== undefined ? replaced.get(imageIndex) : undefined;
+      if (texture === undefined) {
+        continue;
+      }
+      material.map = texture;
+      material.needsUpdate = true;
+      replacedMaps.set(map, (replacedMaps.get(map) ?? 0) + 1);
+      created.push(texture);
     }
-    const decoded = await loadUltraHDRImageFromBytes(image.bytes, { ...options, colorSpace: "linear-srgb" });
-    if (decoded === undefined) {
-      continue;
+    // Dispose the superseded HDR textures only after their replacements are
+    // assigned, and the original textures only when every usage of them was
+    // replaced (first successful update).
+    for (const [imageIndex, texture] of current) {
+      if (replaced.get(imageIndex) !== texture) {
+        texture.dispose();
+      }
     }
-    replaced.set(imageIndex, createUltraHDRDataTexture(decoded));
+    if (!originalsDisposed) {
+      for (const [map, count] of totalUsages) {
+        if (replacedMaps.get(map) === count) {
+          map.dispose();
+        }
+      }
+      originalsDisposed = true;
+    }
+    current = replaced;
+    return created;
   }
 
-  const created: THREE.Texture[] = [];
-  const replacedMaps = new Map<THREE.Texture, number>();
-  for (const { material, map, imageIndex } of usages) {
-    const texture = imageIndex !== undefined ? replaced.get(imageIndex) : undefined;
-    if (texture === undefined) {
-      continue;
+  return {
+    update(options?: UltraHDROptions): Promise<THREE.Texture[]> {
+      const run = chain.then(() => runUpdate(options));
+      // Keep the chain alive even if an update fails.
+      chain = run.catch(() => undefined);
+      return run;
     }
-    material.map = texture;
-    material.needsUpdate = true;
-    replacedMaps.set(map, (replacedMaps.get(map) ?? 0) + 1);
-    created.push(texture);
-  }
-  // Dispose the original textures only when every usage of them was replaced
-  for (const [map, count] of totalUsages) {
-    if (replacedMaps.get(map) === count) {
-      map.dispose();
-    }
-  }
-  return created;
+  };
+}
+
+/**
+ * Replaces the base color textures of a loaded GLTF model with their UltraHDR
+ * versions: the embedded images are decoded via `loadUltraHDRImage()` (gain map
+ * applied) and assigned as half float textures with linear data, so HDR capable
+ * renderers (WebGPU, float16 canvas, `NoToneMapping`) display the extended
+ * values. Images without gain map metadata are left untouched, and models keep
+ * rendering with their original SDR textures until the replacement is applied.
+ *
+ * @param {GLTF} gltf - The GLTFLoader result.
+ * @param {URL} modelUrl - The URL the model was loaded from, used to re-fetch the GLB for image extraction.
+ * @param {UltraHDROptions} [options] - Optional settings, see {@link UltraHDROptions}.
+ * @returns {Promise<THREE.Texture[]>} The created HDR textures.
+ */
+export async function applyUltraHDRTextures(gltf: GLTF, modelUrl: URL, options?: UltraHDROptions): Promise<THREE.Texture[]> {
+  const applier = await createUltraHDRTextureApplier(gltf, modelUrl);
+  return applier.update(options);
 }
