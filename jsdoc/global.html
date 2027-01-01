@@ -1,0 +1,8477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Global</title>
+
+  <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="./build/entry.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,400,700|Inconsolata,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+  <link type="text/css" rel="stylesheet" href="https://jmblog.github.io/color-themes-for-google-code-prettify/themes/tomorrow-night.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/app.min.css">
+  <link type="text/css" rel="stylesheet" href="styles/iframe.css">
+  <link type="text/css" rel="stylesheet" href="">
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+  
+</head>
+
+
+
+<body class="layout small-header">
+    <div id="stickyNavbarOverlay"></div>
+    
+
+<div class="top-nav">
+    <div class="inner">
+        <a id="hamburger" role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+        <div class="logo">
+            
+             
+                <a href="index.html">
+                    <h1 class="navbar-item">hdr-canvas Documentation</h1>
+                </a>
+            
+        </div>
+        <div class="menu">
+            
+            <div class="navigation">
+                <a
+                    href="index.html"
+                    class="link"
+                >
+                    Documentation
+                </a>
+                
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="main">
+        <div
+            class="sidebar "
+            id="sidebarNav"
+        >
+            
+            <nav>
+                
+                    <h2><a href="index.html">Documentation</a></h2><div class="category"><h3>Classes</h3><ul><li><a href="Float16Image.html">Float16Image</a></li><li><a href="Float16Image_Float16Image.html">Float16Image</a></li></ul><h3>Interfaces</h3><ul><li><a href="DisplayCapabilities.html">DisplayCapabilities</a></li><li><a href="DisplayChangeOptions.html">DisplayChangeOptions</a></li><li><a href="GainMapMetadata.html">GainMapMetadata</a></li><li><a href="UltraHDROptions.html">UltraHDROptions</a></li></ul><h3>Global</h3><ul><li><a href="global.html#ABI_VERSION">ABI_VERSION</a></li><li><a href="global.html#DISPLAY_CHANGE_POLL_FALLBACK_MS">DISPLAY_CHANGE_POLL_FALLBACK_MS</a></li><li><a href="global.html#DISPLAY_CHANGE_QUERIES">DISPLAY_CHANGE_QUERIES</a></li><li><a href="global.html#WASM_MIN_VALUES">WASM_MIN_VALUES</a></li><li><a href="global.html#arena_alloc">arena_alloc</a></li><li><a href="global.html#arena_reset">arena_reset</a></li><li><a href="global.html#checkColorGamutP3">checkColorGamutP3</a></li><li><a href="global.html#checkColorGamutRec2020">checkColorGamutRec2020</a></li><li><a href="global.html#checkDynamicRangeHigh">checkDynamicRangeHigh</a></li><li><a href="global.html#checkHDR">checkHDR</a></li><li><a href="global.html#checkHDRBitDepth">checkHDRBitDepth</a></li><li><a href="global.html#checkHDRCanvas">checkHDRCanvas</a></li><li><a href="global.html#checkHDRVideo">checkHDRVideo</a></li><li><a href="global.html#checkWCG">checkWCG</a></li><li><a href="global.html#checkWCGCanvas">checkWCGCanvas</a></li><li><a href="global.html#checkWebGPUHDRCanvas">checkWebGPUHDRCanvas</a></li><li><a href="global.html#decodeJpeg">decodeJpeg</a></li><li><a href="global.html#f16ToF32">f16ToF32</a></li><li><a href="global.html#f32ToF16">f32ToF16</a></li><li><a href="global.html#findPrimaryImageEnd">findPrimaryImageEnd</a></li><li><a href="global.html#float16ArraySupported">float16ArraySupported</a></li><li><a href="global.html#gain_run">gain_run</a></li><li><a href="global.html#getDisplayCapabilities">getDisplayCapabilities</a></li><li><a href="global.html#getHdrOptions">getHdrOptions</a></li><li><a href="global.html#getUltraHDROptions">getUltraHDROptions</a></li><li><a href="global.html#getWcgOptions">getWcgOptions</a></li><li><a href="global.html#hlgOetf">hlgOetf</a></li><li><a href="global.html#initHDRCanvas">initHDRCanvas</a></li><li><a href="global.html#initUltraHDRCanvas">initUltraHDRCanvas</a></li><li><a href="global.html#isSafari">isSafari</a></li><li><a href="global.html#isWasmEnabled">isWasmEnabled</a></li><li><a href="global.html#isWasmReady">isWasmReady</a></li><li><a href="global.html#loadUltraHDRImage">loadUltraHDRImage</a></li><li><a href="global.html#loadUltraHDRImageFromBytes">loadUltraHDRImageFromBytes</a></li><li><a href="global.html#matchMediaQuery">matchMediaQuery</a></li><li><a href="global.html#nextMarker">nextMarker</a></li><li><a href="global.html#onDisplayChange">onDisplayChange</a></li><li><a href="global.html#parseIsoMetadata">parseIsoMetadata</a></li><li><a href="global.html#parseXmpMetadata">parseXmpMetadata</a></li><li><a href="global.html#pqOetf">pqOetf</a></li><li><a href="global.html#setUltraHDRJpegDecoder">setUltraHDRJpegDecoder</a></li><li><a href="global.html#setWasmEnabled">setWasmEnabled</a></li><li><a href="global.html#srgbOetf">srgbOetf</a></li><li><a href="global.html#tryApplyGainWasm">tryApplyGainWasm</a></li></ul></div>
+                
+            </nav>
+        </div>
+        <div class="core" id="main-content-wrapper">
+            <div class="content">
+                <header class="page-title">
+                    <p></p>
+                    <h1>Global</h1>
+                </header>
+                
+
+
+
+
+<section>
+
+<header>
+    
+        <h2></h2>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+
+        
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+        
+    
+    </div>
+    
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <div class='vertical-section'>
+            <h1>Members</h1>
+            <div class="members">
+            
+                <div class="member">
+
+<h4 class="name" id="ABI_VERSION">
+    <a class="href-link" href="#ABI_VERSION">#</a>
+    
+        
+            <span class='tag'>constant</span>
+        
+    
+    <span class="code-name">
+        ABI_VERSION
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>ABI version of the kernel interface, checked by the JS loader.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="assembly_gain.ts.html" class="button">View Source</a>
+            <span>
+                <a href="assembly_gain.ts.html">assembly/gain.ts</a>, <a href="assembly_gain.ts.html#line16">line 16</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="DISPLAY_CHANGE_POLL_FALLBACK_MS">
+    <a class="href-link" href="#DISPLAY_CHANGE_POLL_FALLBACK_MS">#</a>
+    
+        
+            <span class='tag'>constant</span>
+        
+    
+    <span class="code-name">
+        DISPLAY_CHANGE_POLL_FALLBACK_MS
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Default polling fallback when no media query <code>change</code> listener can be attached.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line265">line 265</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="DISPLAY_CHANGE_POLL_FALLBACK_MS">
+    <a class="href-link" href="#DISPLAY_CHANGE_POLL_FALLBACK_MS">#</a>
+    
+        
+            <span class='tag'>constant</span>
+        
+    
+    <span class="code-name">
+        DISPLAY_CHANGE_POLL_FALLBACK_MS
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Default polling fallback when no media query <code>change</code> listener can be attached.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line265">line 265</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="DISPLAY_CHANGE_QUERIES">
+    <a class="href-link" href="#DISPLAY_CHANGE_QUERIES">#</a>
+    
+        
+            <span class='tag'>constant</span>
+        
+    
+    <span class="code-name">
+        DISPLAY_CHANGE_QUERIES
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Media queries re-evaluated by <a href="global.html#onDisplayChange">onDisplayChange</a>.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line263">line 263</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="DISPLAY_CHANGE_QUERIES">
+    <a class="href-link" href="#DISPLAY_CHANGE_QUERIES">#</a>
+    
+        
+            <span class='tag'>constant</span>
+        
+    
+    <span class="code-name">
+        DISPLAY_CHANGE_QUERIES
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Media queries re-evaluated by <a href="global.html#onDisplayChange">onDisplayChange</a>.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line263">line 263</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="WASM_MIN_VALUES">
+    <a class="href-link" href="#WASM_MIN_VALUES">#</a>
+    
+        
+            <span class='tag'>constant</span>
+        
+    
+    <span class="code-name">
+        WASM_MIN_VALUES
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Minimum <code>Float16Array</code> length (values, not pixels) for dispatching to WASM.
+Below this the call + copy overhead outweighs the kernel win.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line35">line 35</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="WASM_MIN_VALUES">
+    <a class="href-link" href="#WASM_MIN_VALUES">#</a>
+    
+        
+            <span class='tag'>constant</span>
+        
+    
+    <span class="code-name">
+        WASM_MIN_VALUES
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Minimum <code>Float16Array</code> length (values, not pixels) for dispatching to WASM.
+Below this the call + copy overhead outweighs the kernel win.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line35">line 35</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="float16ArraySupported">
+    <a class="href-link" href="#float16ArraySupported">#</a>
+    
+    <span class="code-name">
+        float16ArraySupported
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Check if Float16Array is supported, to be used in {ImageData}
+The result is cached: support does not change at runtime, and probing on
+every call would spam the console on browsers without it (e.g. Safari,
+where the ImageData constructor throws &quot;Illegal constructor&quot;).</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line215">line 215</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+<h4 class="name" id="float16ArraySupported">
+    <a class="href-link" href="#float16ArraySupported">#</a>
+    
+    <span class="code-name">
+        float16ArraySupported
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Check if Float16Array is supported, to be used in {ImageData}
+The result is cached: support does not change at runtime, and probing on
+every call would spam the console on browsers without it (e.g. Safari,
+where the ImageData constructor throws &quot;Illegal constructor&quot;).</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line215">line 215</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+            </div>
+        </div>
+    
+
+    
+        <div class='vertical-section'>
+            <h1>Methods</h1>
+            <div class="members">
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="arena_alloc">
+        <a class="href-link" href="#arena_alloc">#</a>
+        
+        <span class="code-name">
+            
+                arena_alloc<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Bump-allocates <code>size</code> bytes (8-byte aligned), growing memory as needed.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="assembly_gain.ts.html" class="button">View Source</a>
+            <span>
+                <a href="assembly_gain.ts.html">assembly/gain.ts</a>, <a href="assembly_gain.ts.html#line27">line 27</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The pointer, or <code>0</code> on failure.</p></div>
+    
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="arena_reset">
+        <a class="href-link" href="#arena_reset">#</a>
+        
+        <span class="code-name">
+            
+                arena_reset<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Resets the arena; the next alloc reuses memory from the arena base.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="assembly_gain.ts.html" class="button">View Source</a>
+            <span>
+                <a href="assembly_gain.ts.html">assembly/gain.ts</a>, <a href="assembly_gain.ts.html#line20">line 20</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkColorGamutP3">
+        <a class="href-link" href="#checkColorGamutP3">#</a>
+        
+        <span class="code-name">
+            
+                checkColorGamutP3<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if the Display P3 color gamut is supported using the <code>(color-gamut: p3)</code> CSS Media Query.
+See https://developer.mozilla.org/en-US/docs/Web/CSS/@media/color-gamut</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line72">line 72</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkColorGamutRec2020">
+        <a class="href-link" href="#checkColorGamutRec2020">#</a>
+        
+        <span class="code-name">
+            
+                checkColorGamutRec2020<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if the Rec.2020 color gamut is supported using the <code>(color-gamut: rec2020)</code> CSS Media Query.
+Note that almost no consumer display covers Rec.2020, so <code>false</code> is the normal answer
+even on good HDR monitors.
+See https://developer.mozilla.org/en-US/docs/Web/CSS/@media/color-gamut</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line81">line 81</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkDynamicRangeHigh">
+        <a class="href-link" href="#checkDynamicRangeHigh">#</a>
+        
+        <span class="code-name">
+            
+                checkDynamicRangeHigh<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if a high dynamic range is supported using the <code>(dynamic-range: high)</code> CSS Media Query.
+This says nothing about the supported color gamut, combine it with <a href="global.html#checkWCG">checkWCG</a>
+(or use <a href="global.html#checkHDR">checkHDR</a> for both) to distinguish HDR-only from HDR with wide color gamut.
+See https://developer.mozilla.org/en-US/docs/Web/CSS/@media/dynamic-range</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line65">line 65</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkHDR">
+        <a class="href-link" href="#checkHDR">#</a>
+        
+        <span class="code-name">
+            
+                checkHDR<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if HDR content (like images) are supported using two CSS Media Queries:
+One for HDR content itself and another one for the rec2020 colorspace.
+Note that HDR usually includes WCG, use <a href="global.html#checkWCG">checkWCG</a> and <a href="global.html#checkDynamicRangeHigh">checkDynamicRangeHigh</a>
+to detect both capabilities separately (see https://github.com/cmahnke/hdr-canvas/issues/23).
+This function is kept as composite check for backwards compatibility.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line47">line 47</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkHDRBitDepth">
+        <a class="href-link" href="#checkHDRBitDepth">#</a>
+        
+        <span class="code-name">
+            
+                checkHDRBitDepth<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if the supported bit depth is larger then 8
+Note that this is only a heuristic: browsers commonly report a <code>colorDepth</code> of 24
+even on HDR displays, and WCG-only screens (<code>display-p3</code>, still 8 bit per channel)
+are not distinguished from SDR. On multi-screen setups (see
+https://github.com/cmahnke/hdr-canvas/issues/107) re-call this - and the other
+checks - when the screen changes, e.g. via <a href="global.html#onDisplayChange">onDisplayChange</a>, because
+one-shot results go stale once the window moves to another display.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line238">line 238</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkHDRCanvas">
+        <a class="href-link" href="#checkHDRCanvas">#</a>
+        
+        <span class="code-name">
+            
+                checkHDRCanvas<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if HDR content is supported in a {HTMLCanvasElement} by tying to get a HDR enabled {CanvasRenderingContext2D}
+Note that this requires both HDR (dynamic range) and WCG support plus <code>Float16Array</code>,
+use <a href="global.html#checkWCGCanvas">checkWCGCanvas</a> to detect WCG-only canvas support (e.g. Safari / Firefox on macOS).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line137">line 137</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkHDRVideo">
+        <a class="href-link" href="#checkHDRVideo">#</a>
+        
+        <span class="code-name">
+            
+                checkHDRVideo<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if HDR video is supported using a CSS Media Query.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line24">line 24</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkWCG">
+        <a class="href-link" href="#checkWCG">#</a>
+        
+        <span class="code-name">
+            
+                checkWCG<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if Wide Color Gamut (WCG) content is supported using the <code>(color-gamut: p3)</code>
+and <code>(color-gamut: rec2020)</code> CSS Media Queries.
+This detects WCG independently of HDR: Safari and Firefox on macOS support WCG
+(<code>display-p3</code>) canvases without supporting HDR, see https://github.com/cmahnke/hdr-canvas/issues/23.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line90">line 90</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkWCGCanvas">
+        <a class="href-link" href="#checkWCGCanvas">#</a>
+        
+        <span class="code-name">
+            
+                checkWCGCanvas<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Check if Wide Color Gamut (WCG) content is supported in a {HTMLCanvasElement}
+by trying to get a <code>display-p3</code> enabled {CanvasRenderingContext2D}.
+Unlike <a href="global.html#checkHDRCanvas">checkHDRCanvas</a> this doesn't require <code>Float16Array</code> / HDR support,
+so it also returns <code>true</code> on WCG-only browsers like Safari or Firefox on macOS.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line108">line 108</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="checkWebGPUHDRCanvas">
+        <a class="href-link" href="#checkWebGPUHDRCanvas">#</a>
+        
+        <span class="code-name">
+            
+                checkWebGPUHDRCanvas<span class="signature">()</span><span class="type-signature"> &rarr; {Promise.&lt;boolean>}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Checks whether a WebGPU canvas actually accepts an <code>rgba16float</code> format
+with extended tone mapping, by configuring a throwaway canvas and reading
+the effective configuration back. Feature presence alone is not sufficient:
+Safari silently ignores the requested pixel format when
+<code>toneMapping.mode</code> is <code>extended</code> (https://bugs.webkit.org/show_bug.cgi?id=333331),
+rendering HDR content clipped to SDR instead.</p>
+<p>Note the canvas also needs <code>dynamic-range-limit: unlimited</code> in CSS for the
+compositor to display the extended range.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line174">line 174</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p><code>true</code> only if the extended configuration survives.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">Promise.&lt;boolean></code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="decodeJpeg">
+        <a class="href-link" href="#decodeJpeg">#</a>
+        
+            
+                <span class='tag'>async</span>
+            
+        
+        <span class="code-name">
+            
+                decodeJpeg<span class="signature">(bytes, width<span class="signature-attributes">opt</span>, height<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;(ImageData|undefined)>}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Decodes a JPEG into <code>ImageData</code>, bypassing its ICC profile with
+<code>colorSpaceConversion: &quot;none&quot;</code> so that gain map values stay raw. Uses the
+decoder installed via <a href="global.html#setUltraHDRJpegDecoder">setUltraHDRJpegDecoder</a> when present, so that
+non browser environments can provide their own implementation.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>bytes</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>The JPEG data.</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>width</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Optional target width, the image is scaled if given.</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>height</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Optional target height, the image is scaled if given.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line193">line 193</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The decoded image data, or <code>undefined</code> on failure.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">Promise.&lt;(ImageData|undefined)></code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="f16ToF32">
+        <a class="href-link" href="#f16ToF32">#</a>
+        
+        <span class="code-name">
+            
+                f16ToF32<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Decodes raw f16 bits to f32 (exact).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="assembly_gain.ts.html" class="button">View Source</a>
+            <span>
+                <a href="assembly_gain.ts.html">assembly/gain.ts</a>, <a href="assembly_gain.ts.html#line45">line 45</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="f32ToF16">
+        <a class="href-link" href="#f32ToF16">#</a>
+        
+        <span class="code-name">
+            
+                f32ToF16<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Encodes f32 to raw f16 bits with round-to-nearest-even.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="assembly_gain.ts.html" class="button">View Source</a>
+            <span>
+                <a href="assembly_gain.ts.html">assembly/gain.ts</a>, <a href="assembly_gain.ts.html#line65">line 65</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="findPrimaryImageEnd">
+        <a class="href-link" href="#findPrimaryImageEnd">#</a>
+        
+        <span class="code-name">
+            
+                findPrimaryImageEnd<span class="signature">(data)</span><span class="type-signature"> &rarr; {number}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Finds the byte offset of the end of image (EOI) marker of the first (base)
+image in a multi picture JPEG, skipping APP segments (which may contain
+embedded JPEG data such as EXIF thumbnails) and entropy coded scan data.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>data</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The JPEG data.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line63">line 63</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The offset of the base image's EOI marker, or <code>-1</code>.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">number</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="gain_run">
+        <a class="href-link" href="#gain_run">#</a>
+        
+        <span class="code-name">
+            
+                gain_run<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Multiplies <code>quads</code> RGBA pixels at <code>ptr</code> by per-channel gains, in place.
+Alpha uses <code>ga</code> (pass <code>1</code> to preserve it).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="assembly_gain.ts.html" class="button">View Source</a>
+            <span>
+                <a href="assembly_gain.ts.html">assembly/gain.ts</a>, <a href="assembly_gain.ts.html#line120">line 120</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="getDisplayCapabilities">
+        <a class="href-link" href="#getDisplayCapabilities">#</a>
+        
+        <span class="code-name">
+            
+                getDisplayCapabilities<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Returns the current display capabilities as a single snapshot.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line252">line 252</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="getHdrOptions">
+        <a class="href-link" href="#getHdrOptions">#</a>
+        
+        <span class="code-name">
+            
+                getHdrOptions<span class="signature">()</span><span class="type-signature"> &rarr; {CanvasRenderingContext2DHDRSettings}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Gets a <code>CanvasRenderingContext2DSettings</code> object configured for HDR.
+This function detects the browser version to determine the appropriate <code>colorType</code> for HDR support.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-canvas.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-canvas.ts.html">src/hdr-canvas.ts</a>, <a href="src_hdr-canvas.ts.html#line10">line 10</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>An options object for creating an HDR canvas context.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">CanvasRenderingContext2DHDRSettings</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="getUltraHDROptions">
+        <a class="href-link" href="#getUltraHDROptions">#</a>
+        
+        <span class="code-name">
+            
+                getUltraHDROptions<span class="signature">(colorSpace<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {CanvasRenderingContext2DHDRSettings}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Canvas context settings for rendering <a href="global.html#loadUltraHDRImage">loadUltraHDRImage</a> output: a
+<code>float16</code> canvas with extended tone mapping in the given color space.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>colorSpace</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="global.html#UltraHDRColorSpace">UltraHDRColorSpace</a></code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Defaults to <code>srgb</code>, or <code>display-p3</code> on Safari.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line270">line 270</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The canvas context settings.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">CanvasRenderingContext2DHDRSettings</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="getWcgOptions">
+        <a class="href-link" href="#getWcgOptions">#</a>
+        
+        <span class="code-name">
+            
+                getWcgOptions<span class="signature">()</span><span class="type-signature"> &rarr; {CanvasRenderingContext2DHDRSettings}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Gets a <code>CanvasRenderingContext2DSettings</code> object configured for Wide Color Gamut (WCG).
+This uses the <code>display-p3</code> color space without requiring HDR (<code>float16</code> / extended tone mapping),
+so it also works on WCG-only browsers like Safari or Firefox on macOS.
+See https://github.com/cmahnke/hdr-canvas/issues/23</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-canvas.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-canvas.ts.html">src/hdr-canvas.ts</a>, <a href="src_hdr-canvas.ts.html#line29">line 29</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>An options object for creating a WCG canvas context.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">CanvasRenderingContext2DHDRSettings</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="hlgOetf">
+        <a class="href-link" href="#hlgOetf">#</a>
+        
+        <span class="code-name">
+            
+                hlgOetf<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>HLG OETF (ITU-R BT.2100), extended for scene values above 1.0 with
+<code>1.2 + 0.42 · log10(e)</code>.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line225">line 225</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="initHDRCanvas">
+        <a class="href-link" href="#initHDRCanvas">#</a>
+        
+        <span class="code-name">
+            
+                initHDRCanvas<span class="signature">(canvas)</span><span class="type-signature"> &rarr; {CanvasRenderingContext2DHDR|null}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Initializes a given <code>HTMLCanvasElement</code> for HDR and returns its 2D rendering context.
+It first configures the canvas for high dynamic range and then gets the 2D context with HDR options.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>canvas</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">HDRHTMLCanvasElement</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The canvas element to initialize.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-canvas.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-canvas.ts.html">src/hdr-canvas.ts</a>, <a href="src_hdr-canvas.ts.html#line41">line 41</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The 2D rendering context, or <code>null</code> if the context cannot be created. Can be cast down to <code>CanvasRenderingContext2D</code> or <code>RenderingContext</code></p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">CanvasRenderingContext2DHDR</code>
+|
+
+<code class="param-type">null</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="initUltraHDRCanvas">
+        <a class="href-link" href="#initUltraHDRCanvas">#</a>
+        
+        <span class="code-name">
+            
+                initUltraHDRCanvas<span class="signature">(canvas, colorSpace<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {CanvasRenderingContext2DHDR|null}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Initializes a {HTMLCanvasElement} for rendering UltraHDR images loaded via
+<a href="global.html#loadUltraHDRImage">loadUltraHDRImage</a>. Unlike {initHDRCanvas} this defaults to an
+extended range <code>srgb</code> color space, matching how browsers composite UltraHDR
+images; <code>rec2100-hlg</code> and <code>rec2100-pq</code> are supported as well.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>canvas</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">HDRHTMLCanvasElement</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>The canvas element to initialize.</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>colorSpace</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="global.html#UltraHDRColorSpace">UltraHDRColorSpace</a></code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Defaults to <code>srgb</code>, or <code>display-p3</code> on Safari.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line287">line 287</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The 2D rendering context, or <code>null</code> if it cannot be created.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">CanvasRenderingContext2DHDR</code>
+|
+
+<code class="param-type">null</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="isSafari">
+        <a class="href-link" href="#isSafari">#</a>
+        
+        <span class="code-name">
+            
+                isSafari<span class="signature">()</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Detects Safari based on the user agent string.
+This is used to work around Safari's different HDR canvas support.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_browser.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_browser.ts.html">src/browser.ts</a>, <a href="src_browser.ts.html#line8">line 8</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p><code>true</code> if the browser is Safari.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="isWasmEnabled">
+        <a class="href-link" href="#isWasmEnabled">#</a>
+        
+        <span class="code-name">
+            
+                isWasmEnabled<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Whether WASM acceleration is enabled (opt-in via <code>setWasmEnabled(true)</code>).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line24">line 24</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="isWasmReady">
+        <a class="href-link" href="#isWasmReady">#</a>
+        
+        <span class="code-name">
+            
+                isWasmReady<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Whether a WASM kernel instance is currently instantiated and cached.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line28">line 28</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="loadUltraHDRImage">
+        <a class="href-link" href="#loadUltraHDRImage">#</a>
+        
+        <span class="code-name">
+            
+                loadUltraHDRImage<span class="signature">(url, options<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;(<a href="Float16Image.html">Float16Image</a>|undefined)>}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Loads an UltraHDR JPEG and applies its gain map (ISO 21496-1 APP2 metadata
+or Adobe / Android <code>hdrgm:</code> XMP metadata), returning a <code>Float16Image</code> with
+values above 1.0 as HDR headroom. Plain JPEGs without gain map metadata are
+rejected, use {Float16Image.loadSDRImageData} for those.</p>
+<p>The default <code>srgb</code> output uses extended sRGB encoded values and renders like
+the browser's own UltraHDR composition when put into a canvas created with
+{initUltraHDRCanvas}. <code>display-p3</code> converts into the P3 gamut, <code>rec2100-hlg</code>
+and <code>rec2100-pq</code> encode with the BT.2100 transfer functions, <code>linear-srgb</code>
+returns linear BT.709 values (e.g. for three.js texture data).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>url</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">URL</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>The URL of the image to load.</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>options</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="UltraHDROptions.html">UltraHDROptions</a></code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Optional settings, see <a href="UltraHDROptions.html">UltraHDROptions</a>.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line306">line 306</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The decoded image, or <code>undefined</code> if it can't be decoded.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">Promise.&lt;(<a href="Float16Image.html">Float16Image</a>|undefined)></code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="loadUltraHDRImageFromBytes">
+        <a class="href-link" href="#loadUltraHDRImageFromBytes">#</a>
+        
+        <span class="code-name">
+            
+                loadUltraHDRImageFromBytes<span class="signature">(bytes, options<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Promise.&lt;(<a href="Float16Image.html">Float16Image</a>|undefined)>}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Applies the gain map of an UltraHDR JPEG (ISO 21496-1 APP2 metadata or
+Adobe / Android <code>hdrgm:</code> XMP metadata) to its tone mapped SDR base, returning
+a <code>Float16Image</code> with values above 1.0 as HDR headroom. Plain JPEGs without
+gain map metadata are rejected, use {Float16Image.loadSDRImageData} for those.</p>
+<p>See <a href="global.html#loadUltraHDRImage">loadUltraHDRImage</a> for the supported output color spaces. Unlike
+the URL based variant this accepts raw JPEG bytes, e.g. a texture extracted
+from a GLB container.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>bytes</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>The JPEG data of the image to load.</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>options</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="UltraHDROptions.html">UltraHDROptions</a></code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Optional settings, see <a href="UltraHDROptions.html">UltraHDROptions</a>.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line327">line 327</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The decoded image, or <code>undefined</code> if it can't be decoded.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">Promise.&lt;(<a href="Float16Image.html">Float16Image</a>|undefined)></code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="matchMediaQuery">
+        <a class="href-link" href="#matchMediaQuery">#</a>
+        
+        <span class="code-name">
+            
+                matchMediaQuery<span class="signature">(query)</span><span class="type-signature"> &rarr; {boolean}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Safely evaluates a CSS media query, returning <code>false</code> if <code>matchMedia</code> isn't available.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>query</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">string</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The media query to evaluate.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line10">line 10</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p><code>true</code> if the query matches.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">boolean</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="nextMarker">
+        <a class="href-link" href="#nextMarker">#</a>
+        
+        <span class="code-name">
+            
+                nextMarker<span class="signature">(data, from)</span><span class="type-signature"> &rarr; {JpegMarker|null}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Walks JPEG markers. Tolerant enough to also scan entropy coded data, where
+<code>FF 00</code> stuffing, <code>FF Dx</code> restart markers and <code>FF FF</code> fill bytes are skipped.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>data</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The JPEG data.</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>from</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>Byte offset to start scanning at.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line32">line 32</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The next marker, or <code>null</code> at the end of the data.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">JpegMarker</code>
+|
+
+<code class="param-type">null</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="onDisplayChange">
+        <a class="href-link" href="#onDisplayChange">#</a>
+        
+        <span class="code-name">
+            
+                onDisplayChange<span class="signature">(callback, options<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {function}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Subscribe to display capability changes (e.g. the window moves between an HDR
+and an SDR / external screen), see https://github.com/cmahnke/hdr-canvas/issues/107.
+Uses media query <code>change</code> events where available, with optional polling fallback
+(automatic when no <code>change</code> listener can be attached).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>callback</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="global.html#DisplayChangeCallback">DisplayChangeCallback</a></code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Invoked with the new capabilities on change.</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>options</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="DisplayChangeOptions.html">DisplayChangeOptions</a></code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>Polling configuration.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line283">line 283</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>Unsubscribe function that removes all listeners and timers.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">function</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="parseIsoMetadata">
+        <a class="href-link" href="#parseIsoMetadata">#</a>
+        
+        <span class="code-name">
+            
+                parseIsoMetadata<span class="signature">(jpeg)</span><span class="type-signature"> &rarr; {<a href="GainMapMetadata.html">GainMapMetadata</a>|undefined}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Parses ISO 21496-1 gain map metadata from the APP2 segment of a JPEG.
+The segment starts with the URN, followed by version (2 × uint16), flags
+(uint8, bit 7 = multi channel), base and alternate HDR headroom (rational)
+and per channel data (gain map min/max, gamma and offsets as rationals).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>jpeg</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The JPEG data of the gain map image.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line98">line 98</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The parsed metadata, or <code>undefined</code> if not present.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type"><a href="GainMapMetadata.html">GainMapMetadata</a></code>
+|
+
+<code class="param-type">undefined</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="parseXmpMetadata">
+        <a class="href-link" href="#parseXmpMetadata">#</a>
+        
+        <span class="code-name">
+            
+                parseXmpMetadata<span class="signature">(jpeg)</span><span class="type-signature"> &rarr; {<a href="GainMapMetadata.html">GainMapMetadata</a>|undefined}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Parses Adobe / Android <code>hdrgm:</code> XMP gain map metadata from the APP1 segment
+of a JPEG. Values are read from attributes and elements, offsets are stored
+in 1/64 units. HDR base renditions are not supported.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>jpeg</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The JPEG data of the base image.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line146">line 146</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>The parsed metadata, or <code>undefined</code> if not present.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type"><a href="GainMapMetadata.html">GainMapMetadata</a></code>
+|
+
+<code class="param-type">undefined</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="pqOetf">
+        <a class="href-link" href="#pqOetf">#</a>
+        
+        <span class="code-name">
+            
+                pqOetf<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>PQ OETF (ITU-R BT.2100), <code>value</code> is the linear luminance relative to the
+10000 nit PQ peak. PQ signals stay within [0, 1].</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line241">line 241</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="setUltraHDRJpegDecoder">
+        <a class="href-link" href="#setUltraHDRJpegDecoder">#</a>
+        
+        <span class="code-name">
+            
+                setUltraHDRJpegDecoder<span class="signature">(decoder<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Installs a custom JPEG decoder used by <a href="global.html#loadUltraHDRImageFromBytes">loadUltraHDRImageFromBytes</a>, see
+<a href="global.html#UltraHDRJpegDecoder">UltraHDRJpegDecoder</a>. Pass <code>undefined</code> to restore the browser default.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>decoder</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="global.html#UltraHDRJpegDecoder">UltraHDRJpegDecoder</a></code>
+|
+
+<code class="param-type">undefined</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"><p>The decoder to install.</p></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line11">line 11</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="setWasmEnabled">
+        <a class="href-link" href="#setWasmEnabled">#</a>
+        
+        <span class="code-name">
+            
+                setWasmEnabled<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Enables or disables the experimental WASM acceleration (default: disabled).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line16">line 16</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="srgbOetf">
+        <a class="href-link" href="#srgbOetf">#</a>
+        
+        <span class="code-name">
+            
+                srgbOetf<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Extended sRGB OETF, the encoding used by <code>srgb</code> and <code>display-p3</code> canvases
+with a <code>float16</code> backing store. Values above 1.0 are HDR headroom.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line215">line 215</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="tryApplyGainWasm">
+        <a class="href-link" href="#tryApplyGainWasm">#</a>
+        
+        <span class="code-name">
+            
+                tryApplyGainWasm<span class="signature">()</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Runs the WASM gain kernel in place over <code>data</code> (raw f16 bits, RGBA quads).
+Alpha is multiplied by <code>ga</code> (pass <code>1</code> to preserve it).</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line89">line 89</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p><code>true</code> if the kernel ran, <code>false</code> if the caller should use the JS
+implementation instead. Never throws.</p></div>
+    
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+            </div>
+        </div>
+    
+
+    
+        <div class='vertical-section'>
+            <h1>Type Definitions</h1>
+            <div class="members">
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="DisplayChangeCallback">
+        <a class="href-link" href="#DisplayChangeCallback">#</a>
+        
+        <span class="code-name">
+            
+                DisplayChangeCallback<span class="signature">(capabilities)</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Callback invoked with the new display capabilities when they change.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>capabilities</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="DisplayCapabilities.html">DisplayCapabilities</a></code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line478">line 478</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="DisplayChangeCallback">
+        <a class="href-link" href="#DisplayChangeCallback">#</a>
+        
+        <span class="code-name">
+            
+                DisplayChangeCallback<span class="signature">(capabilities)</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Callback invoked with the new display capabilities when they change.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>capabilities</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type"><a href="DisplayCapabilities.html">DisplayCapabilities</a></code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_hdr-check.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_hdr-check.ts.html">src/hdr-check.ts</a>, <a href="src_hdr-check.ts.html#line478">line 478</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="HDRImagePixelCallback">
+        <a class="href-link" href="#HDRImagePixelCallback">#</a>
+        
+        <span class="code-name">
+            
+                HDRImagePixelCallback<span class="signature">(red, green, blue, alpha, red, green, blue, alpha)</span><span class="type-signature"> &rarr; {ImageDataArray}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>A callback function that receives the red, green, blue, and alpha values of a pixel
+and returns a new <code>Float16Array</code> with the modified values.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>red</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The red channel value (float, <code>0-1</code> SDR, <code>&gt;1</code> HDR headroom).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>green</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The green channel value (float, <code>0-1</code> SDR, <code>&gt;1</code> HDR headroom).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>blue</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The blue channel value (float, <code>0-1</code> SDR, <code>&gt;1</code> HDR headroom).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>alpha</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The alpha channel value (<code>0-1</code>).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>red</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>green</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>blue</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>alpha</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_types_HDRCanvas.d.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_types_HDRCanvas.d.ts.html">src/types/HDRCanvas.d.ts</a>, <a href="src_types_HDRCanvas.d.ts.html#line12">line 12</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>A new <code>Float16Array</code> containing the four channel values.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">ImageDataArray</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="HDRImagePixelCallback">
+        <a class="href-link" href="#HDRImagePixelCallback">#</a>
+        
+        <span class="code-name">
+            
+                HDRImagePixelCallback<span class="signature">(red, green, blue, alpha, red, green, blue, alpha)</span><span class="type-signature"> &rarr; {ImageDataArray}</span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>A callback function that receives the red, green, blue, and alpha values of a pixel
+and returns a new <code>Float16Array</code> with the modified values.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>red</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The red channel value (float, <code>0-1</code> SDR, <code>&gt;1</code> HDR headroom).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>green</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The green channel value (float, <code>0-1</code> SDR, <code>&gt;1</code> HDR headroom).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>blue</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The blue channel value (float, <code>0-1</code> SDR, <code>&gt;1</code> HDR headroom).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>alpha</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"><p>The alpha channel value (<code>0-1</code>).</p></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>red</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>green</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>blue</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>alpha</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_types_HDRCanvas.d.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_types_HDRCanvas.d.ts.html">src/types/HDRCanvas.d.ts</a>, <a href="src_types_HDRCanvas.d.ts.html#line12">line 12</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class='columns method-parameter'>
+        <div class="column is-2"><label>Returns:</label></div>
+        <div class="column is-10">
+            
+                    
+
+<div class="columns">
+    
+    <div class='param-desc column is-7'><p>A new <code>Float16Array</code> containing the four channel values.</p></div>
+    
+    
+    <div class='column is-5 has-text-left'>
+        <label>Type: </label>
+        
+<code class="param-type">ImageDataArray</code>
+
+
+    </div>
+    
+</div>
+
+                
+        </div>
+    </div>
+
+
+
+
+</div>
+            
+                <div class="member">
+
+    <span class="method-parameter is-pulled-right">
+        <label>Type:</label>
+        
+<code class="param-type">object</code>
+
+
+    </span>
+
+<h4 class="name" id="KernelExports">
+    <a class="href-link" href="#KernelExports">#</a>
+    
+    <span class="code-name">
+        KernelExports
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Experimental WASM acceleration for <code>Float16Image</code> pixel loops.</p>
+<p>Disabled by default: enable explicitly with <code>setWasmEnabled(true)</code>.
+The WASM kernel is inlined as base64 (no <code>.wasm</code> asset URL handling), and
+every accelerated call falls back to plain JS when WebAssembly is
+unavailable, denied (e.g. CSP without <code>wasm-unsafe-eval</code>), or fails for any
+other reason. The WASM path never throws.</p>
+<p>Measured reality (Node 24, gain over 12 M values): JS ~12 ms vs WASM ~51 ms
+with only ~3 ms of that in copies. Engines with native <code>Float16Array</code>
+convert via hardware F16C instructions that this scalar kernel can't beat,
+so keep the flag off for gain. The loader stays as tested infrastructure
+for future compute-heavy kernels where arithmetic intensity amortizes the
+copy cost.</p>
+</div>
+
+
+
+
+
+    <h5 class="subsection-title">Properties:</h5>
+
+    
+<div class="table-container">
+    <table class="props table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>memory</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">WebAssembly.Memory</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>ABI_VERSION</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">WebAssembly.Global</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>arena_reset</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">function</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>arena_alloc</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">function</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>gain_run</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">function</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line116">line 116</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+    <span class="method-parameter is-pulled-right">
+        <label>Type:</label>
+        
+<code class="param-type">object</code>
+
+
+    </span>
+
+<h4 class="name" id="KernelExports">
+    <a class="href-link" href="#KernelExports">#</a>
+    
+    <span class="code-name">
+        KernelExports
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Experimental WASM acceleration for <code>Float16Image</code> pixel loops.</p>
+<p>Disabled by default: enable explicitly with <code>setWasmEnabled(true)</code>.
+The WASM kernel is inlined as base64 (no <code>.wasm</code> asset URL handling), and
+every accelerated call falls back to plain JS when WebAssembly is
+unavailable, denied (e.g. CSP without <code>wasm-unsafe-eval</code>), or fails for any
+other reason. The WASM path never throws.</p>
+<p>Measured reality (Node 24, gain over 12 M values): JS ~12 ms vs WASM ~51 ms
+with only ~3 ms of that in copies. Engines with native <code>Float16Array</code>
+convert via hardware F16C instructions that this scalar kernel can't beat,
+so keep the flag off for gain. The loader stays as tested infrastructure
+for future compute-heavy kernels where arithmetic intensity amortizes the
+copy cost.</p>
+</div>
+
+
+
+
+
+    <h5 class="subsection-title">Properties:</h5>
+
+    
+<div class="table-container">
+    <table class="props table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>memory</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">WebAssembly.Memory</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>ABI_VERSION</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">WebAssembly.Global</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>arena_reset</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">function</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>arena_alloc</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">function</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+            
+<tr class="deep-level-0">
+    
+        <td class="name"><code>gain_run</code></td>
+    
+
+    <td class="type">
+    
+        
+<code class="param-type">function</code>
+
+
+    
+    </td>
+
+    
+
+    
+
+    <td class="description last"></td>
+</tr>
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_wasm.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_wasm.ts.html">src/wasm.ts</a>, <a href="src_wasm.ts.html#line116">line 116</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+    <span class="method-parameter is-pulled-right">
+        <label>Type:</label>
+        
+<code class="param-type">"srgb"</code>
+|
+
+<code class="param-type">"display-p3"</code>
+|
+
+<code class="param-type">"linear-srgb"</code>
+|
+
+<code class="param-type">"rec2100-hlg"</code>
+|
+
+<code class="param-type">"rec2100-pq"</code>
+
+
+    </span>
+
+<h4 class="name" id="UltraHDRColorSpace">
+    <a class="href-link" href="#UltraHDRColorSpace">#</a>
+    
+    <span class="code-name">
+        UltraHDRColorSpace
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Output color spaces supported by <a href="global.html#loadUltraHDRImage">loadUltraHDRImage</a> and
+<a href="global.html#initUltraHDRCanvas">initUltraHDRCanvas</a>. <code>srgb</code> and <code>display-p3</code> use extended sRGB encoded
+values (HDR headroom above 1.0), <code>rec2100-hlg</code> and <code>rec2100-pq</code> use the
+BT.2100 transfer functions. <code>linear-srgb</code> skips the transfer function encode
+and returns linear BT.709 values, matching the working color space of
+three.js (<code>LinearSRGBColorSpace</code>) for use as half float texture data.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line405">line 405</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+    <span class="method-parameter is-pulled-right">
+        <label>Type:</label>
+        
+<code class="param-type">"srgb"</code>
+|
+
+<code class="param-type">"display-p3"</code>
+|
+
+<code class="param-type">"linear-srgb"</code>
+|
+
+<code class="param-type">"rec2100-hlg"</code>
+|
+
+<code class="param-type">"rec2100-pq"</code>
+
+
+    </span>
+
+<h4 class="name" id="UltraHDRColorSpace">
+    <a class="href-link" href="#UltraHDRColorSpace">#</a>
+    
+    <span class="code-name">
+        UltraHDRColorSpace
+    </span>
+    
+</h4>
+
+
+
+
+<div class="description">
+    <p>Output color spaces supported by <a href="global.html#loadUltraHDRImage">loadUltraHDRImage</a> and
+<a href="global.html#initUltraHDRCanvas">initUltraHDRCanvas</a>. <code>srgb</code> and <code>display-p3</code> use extended sRGB encoded
+values (HDR headroom above 1.0), <code>rec2100-hlg</code> and <code>rec2100-pq</code> use the
+BT.2100 transfer functions. <code>linear-srgb</code> skips the transfer function encode
+and returns linear BT.709 values, matching the working color space of
+three.js (<code>LinearSRGBColorSpace</code>) for use as half float texture data.</p>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line405">line 405</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="UltraHDRJpegDecoder">
+        <a class="href-link" href="#UltraHDRJpegDecoder">#</a>
+        
+        <span class="code-name">
+            
+                UltraHDRJpegDecoder<span class="signature">(bytes, width<span class="signature-attributes">opt</span>, height<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Pluggable JPEG decoder used by <a href="global.html#loadUltraHDRImageFromBytes">loadUltraHDRImageFromBytes</a>. Defaults to
+<code>createImageBitmap</code> / <code>OffscreenCanvas</code>, which is only available in browsers.
+Node environments (e.g. tests) can install an alternative implementation via
+<a href="global.html#setUltraHDRJpegDecoder">setUltraHDRJpegDecoder</a>. The returned <code>ImageData</code> only needs to
+provide <code>data</code> (8 bit sRGB), <code>width</code> and <code>height</code>; when <code>width</code> and <code>height</code>
+are given the image is scaled to that size.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>bytes</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>width</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>height</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line414">line 414</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+                <div class="member">
+
+
+    
+    <h4 class="name" id="UltraHDRJpegDecoder">
+        <a class="href-link" href="#UltraHDRJpegDecoder">#</a>
+        
+        <span class="code-name">
+            
+                UltraHDRJpegDecoder<span class="signature">(bytes, width<span class="signature-attributes">opt</span>, height<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span>
+            
+        </span>
+    </h4>
+    
+
+    
+    
+    <div class="description">
+        <p>Pluggable JPEG decoder used by <a href="global.html#loadUltraHDRImageFromBytes">loadUltraHDRImageFromBytes</a>. Defaults to
+<code>createImageBitmap</code> / <code>OffscreenCanvas</code>, which is only available in browsers.
+Node environments (e.g. tests) can install an alternative implementation via
+<a href="global.html#setUltraHDRJpegDecoder">setUltraHDRJpegDecoder</a>. The returned <code>ImageData</code> only needs to
+provide <code>data</code> (8 bit sRGB), <code>width</code> and <code>height</code>; when <code>width</code> and <code>height</code>
+are given the image is scaled to that size.</p>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+<div class="table-container">
+    <table class="params table">
+        <thead>
+        <tr>
+            
+            <th>Name</th>
+            
+
+            <th>Type</th>
+
+            
+            <th>Attributes</th>
+            
+
+            
+
+            <th class="last">Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>bytes</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">Uint8Array</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>width</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+
+            
+<tr class="deep-level-0">
+  
+      <td class="name"><code>height</code></td>
+  
+
+  <td class="type">
+  
+      
+<code class="param-type">number</code>
+
+
+  
+  </td>
+
+  
+      <td class="attributes">
+      
+          &lt;optional><br>
+      
+
+      
+
+      
+      </td>
+  
+
+  
+
+  <td class="description last"></td>
+</tr>
+
+
+        
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+        <p class="tag-source">
+            <a href="src_ultrahdr.ts.html" class="button">View Source</a>
+            <span>
+                <a href="src_ultrahdr.ts.html">src/ultrahdr.ts</a>, <a href="src_ultrahdr.ts.html#line414">line 414</a>
+            </span>
+        </p>
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+            
+            </div>
+        </div>
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+            </div>
+            
+            <footer class="footer">
+                <div class="content has-text-centered">
+                    <p>Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a></p>
+                    <p class="sidebar-created-by">
+                        <a href="https://github.com/SoftwareBrothers/better-docs" target="_blank">BetterDocs theme</a> provided with <i class="fas fa-heart"></i> by
+                        <a href="http://softwarebrothers.co" target="_blank">SoftwareBrothers - JavaScript Development Agency</a>
+                    </p>
+                </div>
+            </footer>
+            
+        </div>
+        <div id="side-nav" class="side-nav">
+        </div>
+    </div>
+<script src="scripts/app.min.js"></script>
+<script>PR.prettyPrint();</script>
+<script src="scripts/linenumber.js"> </script>
+
+
+</body>
+</html>
